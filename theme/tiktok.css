@@ -1,0 +1,314 @@
+/* Journey report look for the TikTok report. build.mjs adds this after the
+   TikTok pages' own styles, so these rules override them. Colours, type and
+   sidebar rules are copied from the journey report so the two match. */
+
+:root {
+  --blue: #0000FF;
+  --stone: #F7EFDE;
+  --black: #000000;
+  --white: #FFFFFF;
+  --sea: #97D9E3;
+}
+
+/* ---- Base: every TikTok page ------------------------------------------- */
+
+html, body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+a, .badge { color: var(--blue); }
+
+h1 {
+  font-size: 1.85em;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: var(--blue);
+  font-weight: 700;
+  margin: 24px 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--blue);
+}
+h2 { font-size: 1.35em; line-height: 1.3; letter-spacing: normal; color: var(--black); font-weight: 700; margin: 36px 0 12px; }
+h3 { font-size: 1.12em; line-height: 1.35; color: var(--blue); font-weight: 700; margin: 28px 0 10px; }
+h4 { font-size: 1em; color: var(--black); font-weight: 700; margin: 22px 0 10px; }
+p { margin: 12px 0; }
+li { margin: 6px 0; }
+
+.meta, small, .muted { color: var(--black); opacity: 0.7; }
+
+table { font-size: 0.92em; }
+th {
+  background: var(--blue);
+  color: var(--white);
+  font-size: 0.95em;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-bottom: 0;
+}
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e6e9ed;
+}
+th a { color: var(--white); }
+.comment-notes td { background: color-mix(in srgb, var(--sea) 18%, var(--white)); }
+
+/* Callouts: same base treatment as the journey report's */
+aside {
+  background: color-mix(in srgb, var(--sea) 28%, var(--white));
+  border-left: 5px solid var(--blue);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 14px 0;
+}
+blockquote {
+  background: color-mix(in srgb, var(--stone) 60%, var(--white));
+  border-left: 5px solid var(--blue);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 18px 0;
+}
+.note {
+  background: color-mix(in srgb, var(--stone) 60%, var(--white));
+  border-left: 5px solid var(--black);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.source-open, .tag { background: color-mix(in srgb, var(--sea) 28%, var(--white)); }
+
+details, section.card, .parallel section, body > section {
+  border-color: color-mix(in srgb, var(--blue) 18%, var(--white));
+  border-radius: 8px;
+}
+summary { font-size: 0.95em; font-weight: 600; }
+.bar { background: var(--blue); }
+.downloads a { border-color: var(--blue); border-radius: 6px; }
+
+footer {
+  max-width: none;
+  margin: 60px 0 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--black);
+  opacity: 0.6;
+  font-size: 0.85em;
+  border-top: 1px solid color-mix(in srgb, var(--blue) 15%, transparent);
+}
+
+/* ---- Report header: full-width blue hero, as in the journey report ----- */
+
+header {
+  max-width: none;
+  margin: 0;
+  padding: 48px 60px 56px;
+  background: var(--blue);
+  color: var(--white);
+}
+header .hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+header .hero-text { min-width: 0; }
+.logos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  padding: 24px 30px;
+  border-radius: 12px;
+}
+.logos img { width: auto; max-width: 180px; object-fit: contain; display: block; }
+.logos img.logo-nesta { height: 78px; }
+.logos img.logo-bit { height: 34px; }
+.logos img.logo-mpi { height: 42px; }
+header h1 {
+  font-size: 2.6em;
+  line-height: 1.15;
+  letter-spacing: normal;
+  color: var(--white);
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+header .eyebrow {
+  font-size: 0.85em;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+header .lead { color: var(--stone); font-size: 1.2em; }
+.stats { padding: 18px 0 4px; }
+.stats b { font-size: 2em; color: var(--white); }
+.stats span { font-size: 0.9em; color: var(--stone); }
+
+.companion-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.9em;
+  text-decoration: none;
+}
+.companion-link:hover { background: var(--white); color: var(--blue); }
+
+/* ---- Report body: floating sidebar + content, as in the journey report -- */
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  padding: 40px 32px 80px;
+}
+main.container { max-width: 980px; min-width: 0; margin: 0; padding: 0; }
+
+.container section { padding: 0; border: 0; }
+.container h2 {
+  font-size: 1.85em;
+  line-height: 1.25;
+  color: var(--blue);
+  margin: 56px 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--blue);
+}
+.container > section:first-child > h2:first-child { margin-top: 0; }
+.container h3 { font-size: 1.35em; line-height: 1.3; color: var(--black); margin: 36px 0 12px; }
+.container h4 { font-size: 1.12em; color: var(--blue); }
+.container ul { margin: 10px 0 14px 4px; padding-left: 22px; }
+
+/* Contents list, as in the journey report (rule order matches it too) */
+.toc-inline { list-style: none; padding: 0; margin: 12px 0 24px; columns: 2; column-gap: 32px; }
+.toc-inline li { break-inside: avoid; margin: 4px 0; }
+.toc-inline li a { text-decoration: none; color: var(--black); }
+.toc-inline li a:hover { color: var(--blue); text-decoration: underline; }
+.toc-inline li.toc-l1 { font-weight: 700; margin-top: 6px; }
+.toc-inline li.toc-l3 { padding-left: 16px; font-size: 0.92em; opacity: 0.75; }
+.container li { margin: 6px 0; }
+
+/* A paragraph that is just a quote and its source, boxed like the journey
+   report's callouts. flow-root keeps it clear of the floated video still. */
+.quote-box {
+  display: flow-root;
+  margin: 22px 0;
+  padding: 18px 22px 16px;
+  background: color-mix(in srgb, var(--stone) 60%, var(--white));
+  border-left: 5px solid var(--blue);
+  border-radius: 8px;
+}
+.quote-box blockquote {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 1.12em;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.quote-box figcaption { margin-top: 10px; font-size: 0.85em; opacity: 0.75; }
+.quote-box figcaption::before { content: "— "; }
+
+.sidebar-toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 8px 0 18px;
+}
+.sidebar-toc .sidebar-title {
+  font-size: 0.74em;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--black);
+  opacity: 0.55;
+  font-weight: 700;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--black) 12%, transparent);
+}
+.sidebar-toc ul { list-style: none; padding: 0; margin: 0; }
+.sidebar-toc li { margin: 0; }
+.sidebar-toc li a {
+  display: block;
+  padding: 4px 8px;
+  color: var(--black);
+  text-decoration: none;
+  font-size: 0.86em;
+  line-height: 1.35;
+  border-left: 2px solid transparent;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.sidebar-toc li a:hover { color: var(--blue); border-left-color: var(--blue); }
+.sidebar-toc li.side-l1 { margin-top: 8px; }
+.sidebar-toc li.side-l1 a { font-weight: 700; color: var(--black); font-size: 0.9em; }
+.sidebar-toc li.side-l3 a { padding-left: 18px; color: var(--black); opacity: 0.7; }
+.sidebar-toc li a.active {
+  color: var(--blue);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--sea) 30%, var(--white));
+  border-left-color: var(--blue);
+}
+.sidebar-toc li.side-l3 a.active { color: var(--blue); font-weight: 600; opacity: 1; }
+.sidebar-companion { margin-top: 22px; }
+.sidebar-companion a {
+  display: block;
+  padding: 4px 8px;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.86em;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.sidebar-companion a:hover { text-decoration: underline; }
+
+/* The section bar under the header is only needed when the sidebar is hidden */
+body > nav {
+  max-width: none;
+  margin: 0;
+  padding: 14px 24px;
+  gap: 8px 18px;
+  background: color-mix(in srgb, var(--sea) 30%, var(--white));
+}
+body > nav a { font-size: 0.9em; font-weight: 600; text-decoration: none; }
+@media (min-width: 1025px) {
+  body > nav { display: none; }
+}
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 1fr; padding: 32px 24px 60px; }
+  .sidebar-toc { display: none; }
+}
+@media (max-width: 720px) {
+  header { padding: 32px 24px 36px; }
+  header .hero-grid { grid-template-columns: 1fr; }
+  .logos { align-items: flex-start; }
+  .toc-inline { columns: 1; }
+  header h1 { font-size: 2.1em; }
+  .layout { padding: 28px 22px 60px; }
+  .container h2, h1 { font-size: 1.55em; }
+}
+
+@media print {
+  html, body { background: var(--white); }
+  header { background: var(--white); color: var(--black); padding: 0 0 12px; }
+  header h1, header .eyebrow, header .lead, .stats b, .stats span { color: var(--black); }
+  .companion-link { display: none; }
+  .layout { display: block; padding: 0; }
+  .sidebar-toc, body > nav { display: none; }
+  th { background: var(--white); color: var(--black); border-bottom: 2px solid var(--black); }
+}

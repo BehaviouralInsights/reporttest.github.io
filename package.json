@@ -1,4 +1,9 @@
 {
+  "private": true,
+  "scripts": {
+    "preview": "node build.mjs --stage-only && python3 -m http.server 8080 -d build",
+    "build": "node build.mjs"
+  },
   "dependencies": {
     "staticrypt": "^3.5.4"
   }
